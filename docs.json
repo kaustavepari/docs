@@ -14,7 +14,10 @@
         "group": "Getting Started",
         "pages": [
           "index",
-          "quickstart"
+          "quickstart",
+          "is-this-an-old-page",
+          "test-page-1",
+          "test-page-2"
         ]
       }
     ],
@@ -68,5 +71,8 @@
       "github": "https://github.com/mintlify",
       "linkedin": "https://linkedin.com/company/mintlify"
     }
+  },
+  "fonts": {
+    "family": "Open Sans"
   }
 }
