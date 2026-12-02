@@ -40,6 +40,15 @@
             "pages": []
           },
           {
+            "group": "Group holding only an empty group",
+            "pages": [
+              {
+                "group": "Inner empty group",
+                "pages": []
+              }
+            ]
+          },
+          {
             "group": "Group with only its own page",
             "root": "test-page-1",
             "pages": []
@@ -153,6 +162,15 @@
         "pages": [
           "edge/top-level-child"
         ]
+      },
+      {
+        "group": "Empty top-level group",
+        "pages": []
+      },
+      {
+        "group": "Top-level group with only its own page",
+        "root": "edge/top-level-root-only",
+        "pages": []
       }
     ]
   },
