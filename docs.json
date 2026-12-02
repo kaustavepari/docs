@@ -45,63 +45,81 @@
             "pages": []
           },
           {
-            "group": "Group whose pages are missing",
-            "pages": [
-              "missing-page-one",
-              "missing-page-two"
-            ]
+            "group": "Group with only its own page, expanded",
+            "expanded": true,
+            "root": "test-page-2",
+            "pages": []
           },
           {
             "group": "Expanded by default",
             "expanded": true,
             "pages": [
-              "test-page-2"
+              "edge/expanded-child"
             ]
           },
           {
             "group": "Group with an icon and a tag",
             "icon": "rocket",
             "tag": "NEW",
-            "pages": []
+            "pages": [
+              "edge/icon-tag-child"
+            ]
           },
           {
             "group": "A group title long enough to wrap onto three or four lines in the sidebar so we can see where the arrow goes",
-            "pages": []
+            "pages": [
+              "edge/long-group-child"
+            ]
           },
           {
             "group": "Unbrokenwordthatisfarwiderthanthesidebarcolumnanditkeepsgoingandgoingandgoing",
-            "pages": []
+            "pages": [
+              "edge/unbroken-group-child"
+            ]
           },
+          "edge/a-page-whose-title-is-long-enough-to-wrap-onto-several-lines-in-the-sidebar",
+          "edge/averyveryverylongunbrokenpageslugthatkeepsgoingwithoutanyspacesatallforever",
           {
             "group": "Level 1",
             "pages": [
+              "edge/level-1-page",
               {
                 "group": "Level 2",
                 "pages": [
+                  "edge/level-2-page",
                   {
                     "group": "Level 3",
                     "pages": [
+                      "edge/level-3-page",
                       {
                         "group": "Level 4",
                         "pages": [
+                          "edge/level-4-page",
                           {
                             "group": "Level 5",
                             "pages": [
+                              "edge/level-5-page",
                               {
                                 "group": "Level 6",
                                 "pages": [
+                                  "edge/level-6-page",
                                   {
                                     "group": "Level 7",
                                     "pages": [
+                                      "edge/level-7-page",
                                       {
                                         "group": "Level 8",
                                         "pages": [
+                                          "edge/level-8-page",
                                           {
                                             "group": "Level 9",
                                             "pages": [
+                                              "edge/level-9-page",
                                               {
                                                 "group": "Level 10, the deepest group, with a title long enough to wrap",
-                                                "pages": []
+                                                "pages": [
+                                                  "edge/level-10-page"
+                                                ]
                                               }
                                             ]
                                           }
@@ -125,9 +143,16 @@
       },
       {
         "group": "Top-level group with its own page",
-        "expanded": false,
-        "root": "test-page-1",
-        "pages": []
+        "root": "missing-page-one",
+        "pages": [
+          "missing-page-two"
+        ]
+      },
+      {
+        "group": "Another top-level group",
+        "pages": [
+          "edge/top-level-child"
+        ]
       }
     ]
   },
