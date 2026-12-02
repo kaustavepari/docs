@@ -9,18 +9,6 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart",
-          "is-this-an-old-page",
-          "test-page-1",
-          "test-page-2"
-        ]
-      }
-    ],
     "global": {
       "anchors": [
         {
@@ -34,7 +22,114 @@
           "icon": "newspaper"
         }
       ]
-    }
+    },
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "index",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Edge cases",
+        "pages": [
+          "is-this-an-old-page",
+          {
+            "group": "Empty group",
+            "pages": []
+          },
+          {
+            "group": "Group with only its own page",
+            "root": "test-page-1",
+            "pages": []
+          },
+          {
+            "group": "Group whose pages are missing",
+            "pages": [
+              "missing-page-one",
+              "missing-page-two"
+            ]
+          },
+          {
+            "group": "Expanded by default",
+            "expanded": true,
+            "pages": [
+              "test-page-2"
+            ]
+          },
+          {
+            "group": "Group with an icon and a tag",
+            "icon": "rocket",
+            "tag": "NEW",
+            "pages": []
+          },
+          {
+            "group": "A group title long enough to wrap onto three or four lines in the sidebar so we can see where the arrow goes",
+            "pages": []
+          },
+          {
+            "group": "Unbrokenwordthatisfarwiderthanthesidebarcolumnanditkeepsgoingandgoingandgoing",
+            "pages": []
+          },
+          {
+            "group": "Level 1",
+            "pages": [
+              {
+                "group": "Level 2",
+                "pages": [
+                  {
+                    "group": "Level 3",
+                    "pages": [
+                      {
+                        "group": "Level 4",
+                        "pages": [
+                          {
+                            "group": "Level 5",
+                            "pages": [
+                              {
+                                "group": "Level 6",
+                                "pages": [
+                                  {
+                                    "group": "Level 7",
+                                    "pages": [
+                                      {
+                                        "group": "Level 8",
+                                        "pages": [
+                                          {
+                                            "group": "Level 9",
+                                            "pages": [
+                                              {
+                                                "group": "Level 10, the deepest group, with a title long enough to wrap",
+                                                "pages": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Top-level group with its own page",
+        "expanded": false,
+        "root": "test-page-1",
+        "pages": []
+      }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
