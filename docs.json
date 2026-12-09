@@ -161,5 +161,8 @@
   },
   "fonts": {
     "family": "Open Sans"
+  },
+  "seo": {
+    "indexing": "all"
   }
 }
