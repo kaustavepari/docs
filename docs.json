@@ -23,154 +23,103 @@
         }
       ]
     },
-    "groups": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      },
-      {
-        "group": "Edge cases",
-        "pages": [
-          "is-this-an-old-page",
+        "tab": "Guides",
+        "groups": [
           {
-            "group": "Empty group",
-            "pages": []
+            "group": "Getting Started",
+            "pages": [
+              "index",
+              "quickstart"
+            ]
           },
           {
-            "group": "Group holding only an empty group",
+            "group": "Visible group",
             "pages": [
+              "hid/visible-a",
+              "hid/fm-hidden",
+              "hid/visible-b",
+              "hid/fm-noindex",
+              "hid/fm-searchable-false",
+              "hid/visible-c"
+            ]
+          },
+          {
+            "group": "Hidden group",
+            "hidden": true,
+            "pages": [
+              "hid/in-hidden-group",
+              "hid/in-hidden-group-fm-false"
+            ]
+          },
+          {
+            "group": "Hidden searchable group",
+            "hidden": true,
+            "pages": [
+              "hid/in-searchable-group",
+              "hid/in-searchable-group-fm-hidden",
               {
-                "group": "Inner empty group",
-                "pages": []
-              }
-            ]
-          },
-          {
-            "group": "Group with only its own page",
-            "root": "test-page-1",
-            "pages": []
-          },
-          {
-            "group": "Group with only its own page, expanded",
-            "expanded": true,
-            "root": "test-page-2",
-            "pages": []
-          },
-          {
-            "group": "Expanded by default",
-            "expanded": true,
-            "pages": [
-              "edge/expanded-child"
-            ]
-          },
-          {
-            "group": "Group with an icon and a tag",
-            "icon": "rocket",
-            "tag": "NEW",
-            "pages": [
-              "edge/icon-tag-child"
-            ]
-          },
-          {
-            "group": "A group title long enough to wrap onto three or four lines in the sidebar so we can see where the arrow goes",
-            "pages": [
-              "edge/long-group-child"
-            ]
-          },
-          {
-            "group": "Unbrokenwordthatisfarwiderthanthesidebarcolumnanditkeepsgoingandgoingandgoing",
-            "pages": [
-              "edge/unbroken-group-child"
-            ]
-          },
-          "edge/a-page-whose-title-is-long-enough-to-wrap-onto-several-lines-in-the-sidebar",
-          "edge/averyveryverylongunbrokenpageslugthatkeepsgoingwithoutanyspacesatallforever",
-          {
-            "group": "Level 1",
-            "pages": [
-              "edge/level-1-page",
-              {
-                "group": "Level 2",
+                "group": "Nested hidden group",
+                "hidden": true,
                 "pages": [
-                  "edge/level-2-page",
-                  {
-                    "group": "Level 3",
-                    "pages": [
-                      "edge/level-3-page",
-                      {
-                        "group": "Level 4",
-                        "pages": [
-                          "edge/level-4-page",
-                          {
-                            "group": "Level 5",
-                            "pages": [
-                              "edge/level-5-page",
-                              {
-                                "group": "Level 6",
-                                "pages": [
-                                  "edge/level-6-page",
-                                  {
-                                    "group": "Level 7",
-                                    "pages": [
-                                      "edge/level-7-page",
-                                      {
-                                        "group": "Level 8",
-                                        "pages": [
-                                          "edge/level-8-page",
-                                          {
-                                            "group": "Level 9",
-                                            "pages": [
-                                              "edge/level-9-page",
-                                              {
-                                                "group": "Level 10, the deepest group, with a title long enough to wrap",
-                                                "pages": [
-                                                  "edge/level-10-page"
-                                                ]
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
+                  "hid/in-nested-hidden"
+                ]
+              },
+              {
+                "group": "Nested group hidden false",
+                "hidden": false,
+                "pages": [
+                  "hid/in-nested-false"
                 ]
               }
+            ]
+          },
+          {
+            "group": "Visible group with hidden false",
+            "hidden": false,
+            "pages": [
+              "hid/group-false"
+            ]
+          },
+          {
+            "group": "Group whose only page is hidden",
+            "pages": [
+              "hid/all-hidden-1"
             ]
           }
         ]
       },
       {
-        "group": "Top-level group with its own page",
-        "root": "missing-page-one",
-        "pages": [
-          "missing-page-two"
+        "tab": "First page hidden",
+        "groups": [
+          {
+            "group": "First hidden group",
+            "pages": [
+              "hid/first-hidden",
+              "hid/after-first-hidden"
+            ]
+          }
         ]
       },
       {
-        "group": "Another top-level group",
-        "pages": [
-          "edge/top-level-child"
+        "tab": "Hidden tab",
+        "hidden": true,
+        "groups": [
+          {
+            "group": "Group in hidden tab",
+            "pages": [
+              "hid/in-hidden-tab"
+            ]
+          },
+          {
+            "group": "Group hidden false in hidden tab",
+            "hidden": false,
+            "pages": [
+              "hid/in-hidden-tab-group-false"
+            ]
+          }
         ]
-      },
-      {
-        "group": "Empty top-level group",
-        "pages": []
-      },
-      {
-        "group": "Top-level group with only its own page",
-        "root": "edge/top-level-root-only",
-        "pages": []
       }
     ]
   },
