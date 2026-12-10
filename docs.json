@@ -42,7 +42,8 @@
               "hid/visible-b",
               "hid/fm-noindex",
               "hid/fm-searchable-false",
-              "hid/visible-c"
+              "hid/visible-c",
+              "drafts/mintignore-listed"
             ]
           },
           {
