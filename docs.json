@@ -134,8 +134,7 @@
             "openapi": "dai362/listed-openapi.yaml",
             "pages": [
               "GET /listed/normal",
-              "GET /listed/hidden",
-              "GET /listed/excluded"
+              "GET /listed/hidden"
             ]
           },
           {
