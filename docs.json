@@ -172,7 +172,8 @@
       "mcp",
       "cursor",
       "vscode"
-    ]
+    ],
+    "display": "header"
   },
   "footer": {
     "socials": {
@@ -183,5 +184,8 @@
   },
   "fonts": {
     "family": "Open Sans"
+  },
+  "seo": {
+    "indexing": "all"
   }
 }
