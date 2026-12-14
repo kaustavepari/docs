@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: DAI-362 listed test
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /listed/normal:
+    get:
+      summary: Listed normal op
+      description: Listed by name in docs.json, no flag.
+      responses:
+        "200":
+          description: OK
+  /listed/hidden:
+    get:
+      summary: Listed hidden op
+      description: Listed by name in docs.json, x-hidden true.
+      x-hidden: true
+      responses:
+        "200":
+          description: OK
+  /listed/excluded:
+    get:
+      summary: Listed excluded op
+      description: Listed by name in docs.json, x-excluded true.
+      x-excluded: true
+      responses:
+        "200":
+          description: OK

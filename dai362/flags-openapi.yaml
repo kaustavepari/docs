@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: DAI-362 flags test
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+tags:
+  - name: Plants
+  - name: Secret
+paths:
+  /plants:
+    get:
+      tags: [Plants]
+      summary: Control plant list
+      description: A plain endpoint with no flag.
+      responses:
+        "200":
+          description: OK
+  /plants/hidden:
+    get:
+      tags: [Plants]
+      summary: Hidden plant op
+      description: x-hidden true on the operation.
+      x-hidden: true
+      responses:
+        "200":
+          description: OK
+  /plants/excluded:
+    get:
+      tags: [Plants]
+      summary: Excluded plant op
+      description: x-excluded true on the operation.
+      x-excluded: true
+      responses:
+        "200":
+          description: OK
+  /plants/hidden-string:
+    get:
+      tags: [Plants]
+      summary: Hidden string plant op
+      description: x-hidden as the string "true".
+      x-hidden: "true"
+      responses:
+        "200":
+          description: OK
+  /plants/path-hidden:
+    x-hidden: true
+    get:
+      tags: [Plants]
+      summary: Path hidden plant op
+      description: x-hidden true on the path item, not the operation.
+      responses:
+        "200":
+          description: OK
+  /plants/path-excluded:
+    x-excluded: true
+    get:
+      tags: [Plants]
+      summary: Path excluded plant op
+      description: x-excluded true on the path item, not the operation.
+      responses:
+        "200":
+          description: OK
+  /secrets/hidden:
+    get:
+      tags: [Secret]
+      summary: Secret hidden op
+      description: x-hidden true; its tag holds only flagged operations.
+      x-hidden: true
+      responses:
+        "200":
+          description: OK
+  /secrets/excluded:
+    get:
+      tags: [Secret]
+      summary: Secret excluded op
+      description: x-excluded true; its tag holds only flagged operations.
+      x-excluded: true
+      responses:
+        "200":
+          description: OK

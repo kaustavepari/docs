@@ -1,0 +1,50 @@
+asyncapi: 3.0.0
+info:
+  title: DAI-362 AsyncAPI flags test
+  version: 1.0.0
+servers:
+  production:
+    host: ws.example.com
+    protocol: wss
+channels:
+  normalRoom:
+    address: /rooms/normal
+    title: Normal room channel
+    messages:
+      note:
+        $ref: '#/components/messages/note'
+  hiddenRoom:
+    address: /rooms/hidden
+    title: Hidden room channel
+    x-hidden: true
+    messages:
+      note:
+        $ref: '#/components/messages/note'
+  excludedRoom:
+    address: /rooms/excluded
+    title: Excluded room channel
+    x-excluded: true
+    messages:
+      note:
+        $ref: '#/components/messages/note'
+operations:
+  sendNormal:
+    action: send
+    channel:
+      $ref: '#/channels/normalRoom'
+  sendHidden:
+    action: send
+    channel:
+      $ref: '#/channels/hiddenRoom'
+  sendExcluded:
+    action: send
+    channel:
+      $ref: '#/channels/excludedRoom'
+components:
+  messages:
+    note:
+      payload:
+        type: object
+        properties:
+          text:
+            type: string

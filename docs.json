@@ -121,6 +121,28 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "DAI-362 API",
+        "groups": [
+          {
+            "group": "Flags (auto)",
+            "openapi": "dai362/flags-openapi.yaml"
+          },
+          {
+            "group": "Flags (listed)",
+            "openapi": "dai362/listed-openapi.yaml",
+            "pages": [
+              "GET /listed/normal",
+              "GET /listed/hidden",
+              "GET /listed/excluded"
+            ]
+          },
+          {
+            "group": "Flags (AsyncAPI)",
+            "asyncapi": "dai362/flags-asyncapi.yaml"
+          }
+        ]
       }
     ]
   },
@@ -162,8 +184,5 @@
   },
   "fonts": {
     "family": "Open Sans"
-  },
-  "seo": {
-    "indexing": "all"
   }
 }
