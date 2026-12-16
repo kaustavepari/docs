@@ -171,7 +171,8 @@
       "perplexity",
       "mcp",
       "cursor",
-      "vscode"
+      "vscode",
+      "download-spec"
     ],
     "display": "header"
   },
