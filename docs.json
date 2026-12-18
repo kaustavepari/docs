@@ -88,6 +88,13 @@
             "pages": [
               "hid/all-hidden-1"
             ]
+          },
+          {
+            "group": "Badge tests (DAI-497)",
+            "pages": [
+              "badge-test",
+              "untitled-page-2"
+            ]
           }
         ]
       },
@@ -142,6 +149,29 @@
             "asyncapi": "dai362/flags-asyncapi.yaml"
           }
         ]
+      },
+      {
+        "tab": "MCP trial",
+        "groups": [
+          {
+            "group": "Acme (full definition)",
+            "mcp": "mcp/mcp/acme-mcp.json",
+            "pages": []
+          },
+          {
+            "group": "Reader MCP (tools/list answer)",
+            "mcp": "mcp/mcp/reader-tools-list.json",
+            "pages": []
+          },
+          {
+            "group": "Mintlify server card",
+            "mcp": {
+              "source": "mcp/mcp/mintlify-server-card.json",
+              "directory": "mcp-card"
+            },
+            "pages": []
+          }
+        ]
       }
     ]
   },
@@ -188,5 +218,6 @@
   },
   "seo": {
     "indexing": "all"
-  }
+  },
+  "version": 1
 }
