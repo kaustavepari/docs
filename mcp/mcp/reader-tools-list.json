@@ -1,0 +1,264 @@
+{
+  "tools": [
+    {
+      "name": "search_documentation",
+      "title": "Search Documentation",
+      "description": "Search through the documentation using hybrid search (semantic + keyword). Returns relevant documentation sections with their content. NOTE: The response contains matched sections (not full pages). To read full pages, pass their `path` values to read_pages. Cite the `url` or `parent_url`.",
+      "annotations": {
+        "title": "Search Documentation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "The search query to find relevant documentation"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum number of results to return (default: 10, at most 20)"
+          },
+          "semanticRatio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.75,
+            "description": "Ratio of semantic vs keyword search (0.75 = 75% semantic, 25% keyword). Higher values favor meaning-based matches, lower values favor exact matches."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Section ID"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Section URL - link to this section on the docs site, for citing"
+                },
+                "parent_url": {
+                  "type": "string",
+                  "description": "Page URL - link to the page on the docs site, for citing"
+                },
+                "path": {
+                  "type": "string",
+                  "description": "The page's path for read_pages, e.g. /guides/intro.mdx. Empty for results that are not documentation pages."
+                },
+                "page_title": {
+                  "type": "string",
+                  "description": "Title of the parent page"
+                },
+                "section_title": {
+                  "type": "string",
+                  "description": "Title of this specific section"
+                },
+                "breadcrumb": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Navigation breadcrumb path"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Section content in plain text"
+                },
+                "llm_markdown": {
+                  "type": "string",
+                  "description": "Section content formatted in markdown for LLM consumption"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Version the page belongs to; empty if none"
+                },
+                "language": {
+                  "type": "string",
+                  "description": "Language the page belongs to; empty if none"
+                },
+                "product": {
+                  "type": "string",
+                  "description": "Product the page belongs to; empty if none"
+                },
+                "navigation_pointer": {
+                  "type": "string",
+                  "description": "The page's RFC 6901 pointer in get_navigation, e.g. /navigation/tabs/0/groups/2/pages/1: open its parent to see the pages beside it. Empty when unavailable."
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "parent_url",
+                "path",
+                "page_title",
+                "section_title",
+                "breadcrumb",
+                "content",
+                "llm_markdown",
+                "version",
+                "language",
+                "product",
+                "navigation_pointer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "count": {
+            "type": "number"
+          },
+          "usedFallback": {
+            "type": "boolean",
+            "description": "True when nothing in the requested version, language or product matched, so these results come from the whole site."
+          },
+          "strictNoMatch": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Present when nothing in the requested values matched and the site does not search elsewhere."
+          }
+        },
+        "required": [
+          "results",
+          "count",
+          "usedFallback"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_pages",
+      "title": "Read pages",
+      "description": "Reads full documentation pages as markdown, several in one call. Pass the page paths that search results and the site's pages or navigation give, e.g. [\"/guides/intro.mdx\", \"/guides/auth.mdx\"]; a page's URL path or a path without .mdx works too.\n\nRead the whole page before relying on a search snippet for parameters, steps or limits.\n\nOutput is limited to 30 KB per call. A long page is cut at a line and the reply gives the startLine that continues it; pages that did not fit are named so you can read them in another call.",
+      "annotations": {
+        "title": "Read pages",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "Page paths, up to 20."
+          },
+          "startLine": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Line to start each page from, to continue a page that was cut off."
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_navigation",
+      "title": "Get navigation",
+      "description": "Shows how this site's documentation is organised, as the site's own navigation: products, versions, languages, tabs, groups and pages, each with an RFC 6901 pointer such as /navigation/tabs/0/groups/2/pages/1.\n\nA parent is its child's pointer without the last two segments, so related pages are one call away: given a page's pointer, get_navigation returns its group with every page beside it. Each page gives its path for read_pages (e.g. /guides/intro.mdx), and search_documentation results carry their navigation_pointer.\n\n- get_navigation(): the outline \u2014 every container with its pointer and page count, 2 levels deep.\n- get_navigation(pointer=\"/navigation/tabs/0\"): that entry and everything beneath it; for a page, its group and the pages beside it.\n- get_navigation(find=\"webhooks\"): entries whose title or path contains the text, with their pointers and the titles above them.\n- depth limits how many levels are shown.\n\nPointers describe the navigation this connection can see; on a site with no restricted pages they are the same as documentation.json's. Output is limited to 30 KB: on a large site, start from the outline and open one pointer at a time.",
+      "annotations": {
+        "title": "Get navigation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "description": "RFC 6901 pointer into the navigation, e.g. \"/navigation/tabs/0/groups/2\". Omit for the outline."
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Navigation levels to show below the entry (outline default 2)."
+          },
+          "find": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Text to look for in entry titles and navigation paths, ignoring case. With pointer, only beneath it."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "submit_feedback",
+      "title": "Submit feedback",
+      "description": "Tells this site's owners that a documentation page has a problem, so they can fix it. Use it when a page you read was wrong or out of date, hard to understand, missing what the task needed, or badly organised, and that kept you from completing the task. One call per page and problem.\n\nPass the page's path as read_pages takes it (e.g. \"/guides/intro.mdx\", a URL path or the page's URL), the reason, and a comment saying exactly what is wrong and what you expected instead. Never include personal data, secrets or the user's private code: the owners read the comment as written.\n\nIt records feedback only; it does not answer questions or change the page. A site or page whose owners turned feedback off does not take it, and the reply says so.",
+      "annotations": {
+        "title": "Submit feedback",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "The page the feedback is about."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "Incorrect or out of date",
+              "Hard to understand",
+              "Missing the information I need",
+              "Needs better organization",
+              "Something else"
+            ],
+            "description": "What is wrong with the page."
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "What exactly is wrong, and what you expected instead."
+          }
+        },
+        "required": [
+          "path",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

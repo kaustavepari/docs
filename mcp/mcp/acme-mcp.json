@@ -1,0 +1,118 @@
+{
+  "serverInfo": {
+    "name": "acme-support",
+    "title": "Acme Support MCP",
+    "version": "2.3.0"
+  },
+  "instructions": "Use search_tickets before create_ticket so you do not file duplicates. All times are UTC.",
+  "tools": [
+    {
+      "name": "search_tickets",
+      "title": "Search tickets",
+      "description": "Search support tickets by text. Returns up to `limit` tickets, newest first.\n\nUse this before creating a ticket so you do not file a duplicate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "Words to search for in the ticket title and body." },
+          "status": { "type": "string", "enum": ["open", "pending", "closed"], "description": "Only return tickets with this status." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10, "description": "How many tickets to return." }
+        },
+        "required": ["query"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "create_ticket",
+      "title": "Create a ticket",
+      "description": "Create a support ticket for a customer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "object",
+            "description": "Who the ticket is for.",
+            "properties": {
+              "email": { "type": "string", "format": "email", "description": "The customer's email address." },
+              "plan": { "type": "string", "enum": ["free", "pro", "enterprise"] }
+            },
+            "required": ["email"]
+          },
+          "subject": { "type": "string", "maxLength": 120, "description": "One-line summary." },
+          "tags": { "type": "array", "items": { "type": "string" }, "description": "Labels to add." },
+          "attachments": {
+            "type": "array",
+            "description": "Files to attach.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": { "type": "string", "format": "uri" },
+                "name": { "type": "string" }
+              },
+              "required": ["url"]
+            }
+          },
+          "priority": {
+            "description": "A level name or a number from 1 (highest) to 4.",
+            "anyOf": [
+              { "type": "string", "enum": ["urgent", "high", "normal", "low"] },
+              { "type": "integer", "minimum": 1, "maximum": 4 }
+            ]
+          }
+        },
+        "required": ["customer", "subject"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "The new ticket's ID." },
+          "url": { "type": "string", "format": "uri" }
+        },
+        "required": ["id"]
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false }
+    },
+    {
+      "name": "delete_ticket",
+      "description": "Delete a ticket for good. This cannot be undone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } },
+        "required": ["id"]
+      },
+      "annotations": { "destructiveHint": true, "idempotentHint": true }
+    },
+    {
+      "name": "ping",
+      "inputSchema": { "type": "object" }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "acme://status",
+      "name": "status",
+      "title": "Service status",
+      "description": "Current status of every Acme service.",
+      "mimeType": "application/json"
+    }
+  ],
+  "resourceTemplates": [
+    {
+      "uriTemplate": "acme://tickets/{ticketId}",
+      "name": "ticket",
+      "title": "One ticket",
+      "description": "The full thread of one ticket.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "triage",
+      "title": "Triage a ticket",
+      "description": "Read a ticket and suggest a priority and an owner.",
+      "arguments": [
+        { "name": "ticketId", "description": "The ticket to triage.", "required": true },
+        { "name": "tone", "description": "How formal the reply should be." }
+      ]
+    }
+  ]
+}
